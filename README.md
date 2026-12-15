@@ -7,7 +7,6 @@ Repositori ini berisi kode sumber simulasi numerik, skrip validasi silang, dan s
 ## Tim Penulis
 * **Muzakki Adi Saputra** — Departemen Teknik Instrumentasi, Vokasi ITS
 * **Muhammad Arif Albukhori** — Departemen Teknik Instrumentasi, Vokasi ITS
-* **Dosen Pengampu:** Bapak Ahmad Radhy, S.Si., M.Si.
 
 ---
 
