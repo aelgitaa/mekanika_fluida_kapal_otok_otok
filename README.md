@@ -26,16 +26,13 @@ Proyek ini memodelkan fase semburan jet air dan kesetimbangan hidrostatis pada k
 
 ```text
 kapal-otok-otok-fluida/
-├── python/                        # Simulasi utama & demo interaktif (VS Code)
-│   ├── simulasi_kapal_otok.py     # Perhitungan hidrostatika, Bernoulli, variasi & ekspor CSV
-│   └── demo_interaktif_kapal.py   # Visualisasi animasi interaktif dengan slider parameter
+├── python/                        # Perhitungan data untuk gnuplot & simulasi utama (VS Code)
+│   ├── perhitungan_gnuplot.py     # Perhitungan hidrostatika, Bernoulli, variasi & ekspor CSV
+│   └── simulasi_kapal.py          # Visualisasi animasi interaktif dengan slider parameter
 ├── matlab/                        # Validasi numerik & metrologi independen
-│   └── validator_kapal_otok.m     # Validasi silang Euler vs RK4, Re, kavitasi & MPX5010DP
+│   └── perhitungan_validasi.m     # Validasi silang Euler vs RK4, Re, kavitasi & MPX5010DP
 ├── gnuplot/                       # Skrip plotting grafik berkualitas publikasi
-│   ├── plot_diameter_pipa.gp      # Menghasilkan grafik1_diameter_pipa.png
-│   ├── plot_tekanan_uap.gp        # Menghasilkan grafik2_tekanan_uap.png
-│   ├── plot_verifikasi_numerik.gp # Menghasilkan grafik3_verifikasi_numerik.png
-│   └── plot_peta_debit.gp         # Menghasilkan grafik4_peta_debit.png
+│   └── data_grafik.tx             # Menghasilkan semua grafik 
 ├── data/                          # Berkas keluaran CSV hasil simulasi Python
 ├── figures/                       # Hasil render grafik PNG resolusi tinggi
 └── README.md                      # Dokumentasi repositori
@@ -47,7 +44,6 @@ kapal-otok-otok-fluida/
 1. **Python 3.9+** (dijalankan melalui **Visual Studio Code**) dengan pustaka:
    * `numpy`
    * `matplotlib`
-   * `pandas` *(opsional, untuk ekspor tabel)*
 2. **MATLAB R2021a** atau versi lebih baru (untuk validasi independen).
 3. **Gnuplot 5.4+** (untuk menghasilkan plot grafik laporan).
 
