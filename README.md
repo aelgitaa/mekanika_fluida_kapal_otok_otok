@@ -32,7 +32,7 @@ kapal-otok-otok-fluida/
 ├── matlab/                        # Validasi numerik & metrologi independen
 │   └── perhitungan_validasi.m     # Validasi silang Euler vs RK4, Re, kavitasi & MPX5010DP
 ├── gnuplot/                       # Skrip plotting grafik berkualitas publikasi
-│   └── data_grafik.tx             # Menghasilkan semua grafik 
+│   └── data_grafik.txt             # Menghasilkan semua grafik 
 ├── data/                          # Berkas keluaran CSV hasil simulasi Python
 ├── figures/                       # Hasil render grafik PNG resolusi tinggi
 └── README.md                      # Dokumentasi repositori
@@ -59,28 +59,25 @@ Buka folder proyek di **Visual Studio Code**, pastikan interpreter Python aktif,
 pip install numpy matplotlib
 
 # Menjalankan perhitungan lengkap, variasi parameter, dan ekspor data CSV
-python python/simulasi_kapal_otok.py
+python python/perhitungan_gnuplot.py
 
 # Menjalankan simulasi visual interaktif (slider d0 dan delta_p_u)
-python python/demo_interaktif_kapal.py
+python python/simulasi_kapal.py
 ```
 
 ### 2. Validasi Independen (MATLAB)
 Buka **MATLAB**, arahkan *Current Folder* ke direktori `matlab/`, kemudian jalankan skrip validasi pada *Command Window*:
 
 ```matlab
-run('validator_kapal_otok.m')
+run('perhitungan_validasi.m')
 ```
-Skrip ini akan memverifikasi ketelitian metode integrasi **Euler** dan **Runge-Kutta Orde 4 (RK4)** terhadap solusi analitik pengosongan *boiler* (galat orde $10^{-15}\text{ mm}$) serta menghitung angka kesesuaian metrologis $E_n$ pada sensor **MPX5010DP**.
 
 ### 3. Visualisasi Grafik Publikasi (Gnuplot)
 Setelah berkas `.csv` terbentuk di folder `data/`, jalankan skrip **Gnuplot** melalui terminal untuk merender seluruh grafik beresolusi tinggi ke folder `figures/`:
 
 ```bash
-gnuplot gnuplot/plot_diameter_pipa.gp
-gnuplot gnuplot/plot_tekanan_uap.gp
-gnuplot gnuplot/plot_verifikasi_numerik.gp
-gnuplot gnuplot/plot_peta_debit.gp
+gnuplot gnuplot/data_grafik.txt 
+
 ```
 
 ---
