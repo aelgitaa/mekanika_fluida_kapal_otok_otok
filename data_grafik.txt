@@ -1,0 +1,80 @@
+# ==============================================================================
+# Skrip Gnuplot: 4 Grafik Analisis Mekanika Fluida Mainan Kapal Otok-Otok
+# ==============================================================================
+reset
+set grid lc rgb "#dddddd" lt 1 lw 0.8
+
+# --- GRAFIK 1: Variasi Diameter Pipa Buang ---
+set terminal pngcairo size 1100,450 enhanced font "Sans,10"
+set output "grafik1_diameter_pipa.png"
+set multiplot layout 1,2 title "Pengaruh Diameter Dalam Pipa Buang (dp_u = 1,50 kPa)" font "Sans,12 bold"
+
+set xlabel "Diameter Dalam Pipa Buang, d_0 (mm)"
+set ylabel "Debit Keluaran Total, Q_{total} (mL/s)"
+set title "Debit Total vs Diameter Pipa"
+plot "data_grafik1_diameter.dat" using 1:2 with linespoints pt 7 ps 1.2 lw 2 lc rgb "#1f77b4" notitle
+
+set xlabel "Diameter Dalam Pipa Buang, d_0 (mm)"
+set ylabel "Durasi Fase Dorong, t_{dorong} (s)"
+set title "Waktu Pengosongan Siklus vs Diameter Pipa"
+plot "data_grafik1_diameter.dat" using 1:3 with linespoints pt 5 ps 1.2 lw 2 lc rgb "#ff7f0e" notitle
+
+unset multiplot
+unset output
+
+# --- GRAFIK 2: Variasi Tekanan Gauge Ruang Uap ---
+set terminal pngcairo size 1100,450 enhanced font "Sans,10"
+set output "grafik2_tekanan_uap.png"
+set multiplot layout 1,2 title "Pengaruh Tekanan Gauge Ruang Uap (d_0 = 3,0 mm)" font "Sans,12 bold"
+
+set xlabel "Tekanan Gauge Ruang Uap, {/Symbol D}p_u (kPa)"
+set ylabel "Kecepatan Rata-Rata Semburan, v_{jet} (m/s)"
+set title "Kecepatan Jet vs Tekanan Uap"
+plot "data_grafik2_tekanan.dat" using 1:2 with linespoints pt 7 ps 1.2 lw 2 lc rgb "#2ca02c" notitle
+
+set xlabel "Tekanan Gauge Ruang Uap, {/Symbol D}p_u (kPa)"
+set ylabel "Bilangan Reynolds, Re (-)"
+set title "Bilangan Reynolds di Pipa Buang vs Tekanan Uap"
+set key top left
+plot "data_grafik2_tekanan.dat" using 1:3 with linespoints pt 9 ps 1.2 lw 2 lc rgb "#9467bd" title "Re aktual", \
+     2300 with lines dt 2 lw 1.8 lc rgb "#d62728" title "Batas Laminar (Re = 2300)"
+
+unset multiplot
+unset output
+
+# --- GRAFIK 3: Verifikasi Numerik Pengosongan Ruang Boiler ---
+set terminal pngcairo size 1100,450 enhanced font "Sans,10"
+set output "grafik3_verifikasi_numerik.png"
+set multiplot layout 1,2 title "Verifikasi Numerik Pengosongan Ruang Air Boiler" font "Sans,12 bold"
+
+set xlabel "Waktu, t (s)"
+set ylabel "Tinggi Air Boiler, h_b (mm)"
+set title "Profil h_b(t): Analitik vs Euler vs RK4"
+set key top right
+plot "data_grafik3_verifikasi.dat" using 1:2 with lines lw 2.2 lc rgb "#000000" title "Analitik", \
+     "data_grafik3_verifikasi.dat" using 1:3 with lines dt 2 lw 1.6 lc rgb "#d62728" title "Euler ({/Symbol D}t = 0,25 s)", \
+     "data_grafik3_verifikasi.dat" using 1:4 with lines dt 3 lw 2.0 lc rgb "#1f77b4" title "RK4 ({/Symbol D}t = 0,25 s)"
+
+set xlabel "Waktu, t (s)"
+set ylabel "Galat Mutlak terhadap Analitik (mm)"
+set title "Galat Numerik Euler vs RK4"
+set key top left
+plot "data_grafik3_verifikasi.dat" using 1:5 with linespoints pt 7 ps 0.8 lw 1.5 lc rgb "#d62728" title "Galat Euler", \
+     "data_grafik3_verifikasi.dat" using 1:6 with linespoints pt 5 ps 0.8 lw 1.5 lc rgb "#1f77b4" title "Galat RK4"
+
+unset multiplot
+unset output
+
+# --- GRAFIK 4: Peta Sensitivitas Debit Keluaran ---
+set terminal pngcairo size 720,500 enhanced font "Sans,10"
+set output "grafik4_peta_debit.png"
+reset
+set pm3d map interpolate 2,2
+set palette rgbformulae 22,13,-31
+set xlabel "Diameter Dalam Pipa Buang, d_0 (mm)"
+set ylabel "Tekanan Gauge Ruang Uap, {/Symbol D}p_u (kPa)"
+set cblabel "Debit Total, Q_{total} (mL/s)"
+set title "Peta Sensitivitas Debit Keluaran Kapal Otok-Otok" font "Sans,12 bold"
+splot "data_grafik4_peta.dat" using 1:2:3 notitle
+
+unset output
